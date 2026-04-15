@@ -47,7 +47,9 @@ export const DatasetNavigation = () => {
             !window.AVAILABLE_SOLVERS || window.AVAILABLE_SOLVERS.length <= 1
           }
           onChange={(e) => {
-            window.location.href = `/problem/${selectedProblemType}/${seedStr}/${e.target.value}`
+            const problemType = selectedProblemType || problemTypes[0] || "single-trace"
+            const currentSeed = seedStr || "1"
+            window.location.href = `/problem/${problemType}/${currentSeed}/${e.target.value}`
           }}
         >
           {(window.AVAILABLE_SOLVERS || [window.SOLVER_NAME]).map(
